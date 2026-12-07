@@ -37,6 +37,11 @@ namespace
         {
             if (targetType == INVTYPE_CHEST || targetType == INVTYPE_ROBE)
                 return sourceType == INVTYPE_CHEST || sourceType == INVTYPE_ROBE;
+
+            // Shields and held off-hands have different inventory types.
+            if (sTransmog->AllowMixedOffhandArmorTypes)
+                return TransmogRules_IsValidOffhandArmor(target->SubClass, targetType) &&
+                    TransmogRules_IsValidOffhandArmor(sourceSub, sourceType);
         }
 
         return false;
@@ -104,8 +109,9 @@ namespace
                 TransmogRules_TierAvailable(player, sourceSub))
                 return true;
 
+            // Cosmetic items fit any armor type; the inventory type check keeps them to their slot.
             if (sourceSub == ITEM_SUBCLASS_ARMOR_MISC)
-                return sourceType == targetType;
+                return true;
         }
 
         return false;
