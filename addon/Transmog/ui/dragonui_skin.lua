@@ -151,7 +151,7 @@ for i = 1, #regions do
     end
 end
 
--- Docked in the Journal's Appearances tab (ui/journal_tab.lua) the Journal's own DragonUI window
+-- Docked in the Journal's Transmog tab (ui/journal_tab.lua) the Journal's own DragonUI window
 -- is the frame: the metal, the rock and streaks behind it, the title and close button
 -- all go, and the model window and appearance pane sit straight on the Journal's rock, as
 -- retail's Appearances tab does in its Collections window. Returns true when it went bare.

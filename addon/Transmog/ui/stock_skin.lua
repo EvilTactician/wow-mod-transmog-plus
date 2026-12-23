@@ -351,7 +351,7 @@ TransmogFrameRevert:SetNormalTexture(UNDO)
 TransmogFrameRevert:SetPushedTexture(UNDO)
 TransmogFrameRevert:SetHighlightTexture(BUTTON_HILIGHT, "ADD")
 
--- Docked in the Journal's Appearances tab (ui/journal_tab.lua) the Journal's window is the
+-- Docked in the Journal's Transmog tab (ui/journal_tab.lua) the Journal's window is the
 -- frame: the dialog box, its header, title and close button go, and the model window and pane
 -- sit straight on the Journal. Returns true when it went bare.
 local windowParts = { header, TransmogFrameTitleText, TransmogFrameCloseButton }
