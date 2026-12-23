@@ -66,7 +66,7 @@ Transmog:SetScript("OnEvent", function()
 					-- Server allowed /transmog to open the UI away from an NPC.
 					if Transmog.delayedLoad:IsVisible() then
 						twfprint("Transmog is still loading, try again in a few seconds.")
-					else
+					elseif not Transmog.JournalWants or Transmog.JournalWants() then
 						TransmogFrame:Show()
 					end
 					return

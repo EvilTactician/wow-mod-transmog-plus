@@ -1,4 +1,4 @@
--- The Journal's Appearances tab. With the Journal addon (mod-forever-journal) installed, the
+-- The Journal's Transmog tab. With the Journal addon (mod-forever-journal) installed, the
 -- transmog window opens inside the Journal's window as one of its tabs, through the same
 -- "open anywhere" request /transmog uses (Transmog.OpenAnywhere on the server). Leaving the tab
 -- or closing the Journal puts the window back where it was, so the NPC and /transmog work as before.
@@ -95,9 +95,17 @@ local function undock()
     TransmogFrame:RegisterForDrag("LeftButton")
 end
 
+-- Whether the server's answer to the tab still has a tab to open the window in: without one, left before
+-- the answer came, the window would come up by itself. The answers come in the order they were asked.
+function Transmog.JournalWants()
+    if (Transmog.journalAsked or 0) == 0 then return true end -- /transmog asked
+    Transmog.journalAsked = Transmog.journalAsked - 1
+    return docked
+end
+
 Journal.RegisterTab({
     key = "appearances",
-    name = "Appearances",
+    name = "Transmog",
     order = 70,
     icon = "Interface\\Icons\\INV_Chest_Cloth_17",
     build = function (panel)
@@ -116,6 +124,7 @@ Journal.RegisterTab({
             status:SetText("")
         else
             status:SetText("Opening your appearances...\n\n|cff9d9d9dIf nothing opens, this realm only lets you change appearances at a Transmogrifier.|r")
+            Transmog.journalAsked = (Transmog.journalAsked or 0) + 1
             SendAddonMessage(Transmog.prefix, "RequestPortable", "WHISPER", UnitName("player"))
         end
     end,
@@ -133,6 +142,6 @@ end)
 -- Closing the transmog window while it's in the Journal leaves the tab with a way back.
 TransmogFrame:HookScript("OnHide", function ()
     if docked and status then
-        status:SetText("The transmog window is closed.\n\n|cff9d9d9dClick the Appearances tab again to open it.|r")
+        status:SetText("The transmog window is closed.\n\n|cff9d9d9dClick the Transmog tab again to open it.|r")
     end
 end)
