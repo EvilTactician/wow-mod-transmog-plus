@@ -127,7 +127,7 @@ Transmog:SetScript("OnEvent", function()
 									end
 								end
 								if not continues and table.getn(group) > 0 then
-									Transmog:cacheItem(group[1])
+									Transmog:QueueItem(group[1])
 									table.insert(groups, group)
 								end
 							end
